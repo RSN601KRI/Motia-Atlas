@@ -1,0 +1,12 @@
+{
+  "name": "@mdwr/cli",
+  "version": "0.1.0",
+  "description": "MDWR CLI tool",
+  "bin": {
+    "mdwr": "./dist/index.js"
+  },
+  "dependencies": {
+    "commander": "^11.0.0"
+  }
+}
+

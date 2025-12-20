@@ -1,0 +1,31 @@
+{
+  "name": "motia-atlas",
+  "version": "0.1.0",
+  "description": "Memory-Driven Workflow Runtime with Motia and Mem0",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "deploy": "ts-node scripts/deploy.ts",
+    "execute": "ts-node scripts/execute.ts",
+    "dev": "concurrently \"docker-compose up redis\" \"motia dev\"",
+    "redis:start": "docker-compose up -d redis",
+    "redis:stop": "docker-compose down",
+    "redis:logs": "docker-compose logs -f redis"
+  },
+  "keywords": [
+    "workflow",
+    "memory",
+    "motia",
+    "mem0",
+    "explainable",
+    "replay"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "ts-node": "^10.9.0",
+    "concurrently": "^8.2.0"
+  }
+}
+

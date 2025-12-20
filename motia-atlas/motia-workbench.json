@@ -1,0 +1,19 @@
+[
+  {
+    "id": "hello-world-flow",
+    "config": {
+      "src\\hello\\log-greeting.step.js": {
+        "x": 526,
+        "y": -96
+      },
+      "src\\hello\\hello-api.step.ts": {
+        "x": -331,
+        "y": -160
+      },
+      "src\\hello\\process_greeting_step.py": {
+        "x": 107,
+        "y": -168
+      }
+    }
+  }
+]
