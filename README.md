@@ -537,7 +537,18 @@ See [examples/README.md](./examples/README.md) for detailed guide and [examples/
 
 ## Documentation
 
+- **[Documentation Site](./docs/)** - Full documentation (Astro)
 - [Planning.md](./Planning.md) - Full design specification
+
+### Running Documentation Locally
+
+```bash
+cd docs
+npm install
+npm run dev
+```
+
+Visit `http://localhost:4321` to view the documentation.
 
 ## License
 

@@ -27,6 +27,7 @@ venv.bak/
 dist/
 build/
 *.tsbuildinfo
+.output/
 
 # Motia build/cache directories (LARGE)
 .motia/
@@ -34,6 +35,10 @@ build/
 .mermaid/
 **/.mermaid/
 **/types.d.ts
+
+# Astro build/cache directories
+.astro/
+**/.astro/
 
 # Logs
 *.log
