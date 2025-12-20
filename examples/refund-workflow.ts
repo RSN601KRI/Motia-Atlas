@@ -1,6 +1,13 @@
 /**
  * Example: Refund Workflow
- * Demonstrates MDWR with decision memory
+ * 
+ * Demonstrates:
+ * - Memory-informed risk evaluation
+ * - Conditional step execution
+ * - Decision-based workflow branching
+ * - Real-world e-commerce use case
+ * 
+ * Use case: E-commerce refund processing, customer service
  */
 
 import { Workflow } from "@mdwr/sdk";

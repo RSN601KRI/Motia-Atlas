@@ -524,9 +524,16 @@ ctx.memory.query(params: {
 
 ## Examples
 
-See `examples/` directory for:
-- Refund workflow (TypeScript)
-- Refund workflow (Python)
+Comprehensive examples in `examples/` directory:
+
+- **Basic Workflow** - Simple 3-step workflow (learning fundamentals)
+- **Refund Workflow** - E-commerce refund with memory integration
+- **Approval Workflow** - Multi-level approval chain
+- **Order Processing** - E-commerce fulfillment workflow
+- **Content Moderation** - AI/ML content review workflow
+- **Replay Examples** - Different replay modes demonstration
+
+See [examples/README.md](./examples/README.md) for detailed guide and [examples/INTEGRATION_GUIDE.md](./examples/INTEGRATION_GUIDE.md) for integration patterns.
 
 ## Documentation
 
