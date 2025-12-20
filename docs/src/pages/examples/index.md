@@ -10,7 +10,7 @@ Comprehensive examples demonstrating MDWR workflows for various use cases.
 
 ## Available Examples
 
-### Basic Workflow
+### [Basic Workflow](/examples/basic)
 **Best for:** Learning MDWR fundamentals
 
 - Simple 3-step workflow
@@ -18,9 +18,9 @@ Comprehensive examples demonstrating MDWR workflows for various use cases.
 - Demonstrates basic step chaining
 - Shows decision structure
 
-[View Example](/examples/basic)
+**View on GitHub:** [`examples/basic-workflow.ts`](https://github.com/SpandanM110/Motia-Atlas/tree/main/examples/basic-workflow.ts)
 
-### Refund Workflow
+### [Refund Workflow](/examples/refund)
 **Best for:** Understanding memory integration
 
 - Risk evaluation with memory queries
@@ -28,9 +28,9 @@ Comprehensive examples demonstrating MDWR workflows for various use cases.
 - Memory-informed decision making
 - Real-world e-commerce use case
 
-[View Example](/examples/refund)
+**View on GitHub:** [`examples/refund-workflow.ts`](https://github.com/SpandanM110/Motia-Atlas/tree/main/examples/refund-workflow.ts)
 
-### Approval Workflow
+### [Approval Workflow](/examples/approval)
 **Best for:** Multi-level approvals and branching
 
 - Multi-step approval chain
@@ -38,9 +38,9 @@ Comprehensive examples demonstrating MDWR workflows for various use cases.
 - Memory-based approval thresholds
 - Demonstrates workflow state management
 
-[View Example](/examples/approval)
+**View on GitHub:** [`examples/approval-workflow.ts`](https://github.com/SpandanM110/Motia-Atlas/tree/main/examples/approval-workflow.ts)
 
-### Order Processing
+### [Order Processing](/examples/order-processing)
 **Best for:** E-commerce and fulfillment workflows
 
 - Inventory check
@@ -48,7 +48,7 @@ Comprehensive examples demonstrating MDWR workflows for various use cases.
 - Shipping calculation
 - Order fulfillment with memory
 
-[View Example](/examples/order-processing)
+**View on GitHub:** [`examples/order-processing.ts`](https://github.com/SpandanM110/Motia-Atlas/tree/main/examples/order-processing.ts)
 
 ### Content Moderation
 **Best for:** AI/ML decision workflows
@@ -58,7 +58,7 @@ Comprehensive examples demonstrating MDWR workflows for various use cases.
 - Automated moderation decisions
 - Memory-based pattern learning
 
-[View Example](/examples/content-moderation)
+**View on GitHub:** [`examples/content-moderation.ts`](https://github.com/SpandanM110/Motia-Atlas/tree/main/examples/content-moderation.ts)
 
 ### Replay Examples
 **Best for:** Understanding workflow replay
@@ -68,7 +68,7 @@ Comprehensive examples demonstrating MDWR workflows for various use cases.
 - Memory-informed replay
 - Comparing replay modes
 
-[View Example](/examples/replay)
+**View on GitHub:** [`examples/replay-examples.ts`](https://github.com/SpandanM110/Motia-Atlas/tree/main/examples/replay-examples.ts)
 
 ## Running Examples
 
@@ -92,7 +92,43 @@ npx ts-node scripts/execute.ts <workflow_name>
 
 ## Integration Patterns
 
-See the [examples directory](https://github.com/your-repo/examples) for complete code.
+See the [examples directory on GitHub](https://github.com/SpandanM110/Motia-Atlas/tree/main/examples) for complete code.
+
+### Quick Code Snippets
+
+**Simple Decision:**
+```typescript
+const workflow = Workflow.create("simple")
+  .step("decide", async (ctx) => {
+    return {
+      decision: "proceed",
+      reason: "Simple decision",
+      confidence: 1.0
+    };
+  }, true);
+```
+
+**Memory-Informed:**
+```typescript
+.step("decide", async (ctx) => {
+  const insights = await ctx.memory.similar({
+    situation: "my_decision",
+    context: ctx.input
+  });
+  
+  return { decision, reason, confidence };
+}, true)
+```
+
+**Conditional Execution:**
+```typescript
+.step("next", async (ctx) => {
+  if (ctx.state.previous?.decision !== "approve") {
+    return { decision: "skip", reason: "...", confidence: 1.0 };
+  }
+  // Continue execution
+}, true)
+```
 
 ## Next Steps
 

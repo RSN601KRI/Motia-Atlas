@@ -524,16 +524,125 @@ ctx.memory.query(params: {
 
 ## Examples
 
-Comprehensive examples in `examples/` directory:
+Comprehensive examples in `examples/` directory. View all examples on [GitHub](https://github.com/SpandanM110/Motia-Atlas/tree/main/examples).
 
-- **Basic Workflow** - Simple 3-step workflow (learning fundamentals)
-- **Refund Workflow** - E-commerce refund with memory integration
-- **Approval Workflow** - Multi-level approval chain
-- **Order Processing** - E-commerce fulfillment workflow
-- **Content Moderation** - AI/ML content review workflow
-- **Replay Examples** - Different replay modes demonstration
+### Basic Workflow
 
-See [examples/README.md](./examples/README.md) for detailed guide and [examples/INTEGRATION_GUIDE.md](./examples/INTEGRATION_GUIDE.md) for integration patterns.
+Simple 3-step workflow demonstrating MDWR fundamentals:
+
+```typescript
+import { Workflow } from "@mdwr/sdk";
+
+const basicWorkflow = Workflow.create("basic_v1")
+  .step("validate_input", async (ctx) => {
+    const { userId, amount } = ctx.input;
+    
+    if (!userId || !amount) {
+      return {
+        decision: "reject",
+        reason: "Missing required fields",
+        confidence: 1.0
+      };
+    }
+    
+    return {
+      decision: "approve",
+      reason: "Input validation passed",
+      confidence: 1.0
+    };
+  }, true)
+  .step("process_data", async (ctx) => {
+    if (ctx.state.validate_input?.decision !== "approve") {
+      return { decision: "skip", reason: "...", confidence: 1.0 };
+    }
+    
+    return {
+      decision: "completed",
+      reason: "Processing completed",
+      confidence: 1.0
+    };
+  }, true);
+
+export default basicWorkflow;
+```
+
+**View full example:** [`examples/basic-workflow.ts`](./examples/basic-workflow.ts)
+
+### Refund Workflow
+
+E-commerce refund with memory integration:
+
+```typescript
+import { Workflow } from "@mdwr/sdk";
+
+const refundWorkflow = Workflow.create("refund_v1")
+  .step("evaluate_risk", async (ctx) => {
+    // Query memory for similar decisions
+    const insights = await ctx.memory.similar({
+      situation: "refund_decision",
+      context: {
+        amount: ctx.input.amount,
+        userTier: ctx.input.userTier
+      }
+    });
+
+    let decision = "approve";
+    let reason = "Standard approval";
+    
+    // Use historical insights
+    if (insights.length > 0) {
+      const best = insights[0];
+      if (best.outcome?.success) {
+        decision = best.decision.decision;
+        reason = `Based on similar decision: ${best.decision.reason}`;
+      }
+    }
+
+    // Business logic
+    if (ctx.input.amount > 1000) {
+      decision = "manual_review";
+      reason = "High amount requires review";
+    }
+
+    return { decision, reason, confidence: 0.9 };
+  }, true)
+  .step("issue_refund", async (ctx) => {
+    if (ctx.state.evaluate_risk?.decision !== "approve") {
+      return { decision: "skip", reason: "Not approved", confidence: 1.0 };
+    }
+    
+    return { decision: "completed", reason: "Refund issued", confidence: 1.0 };
+  }, true);
+
+export default refundWorkflow;
+```
+
+**View full example:** [`examples/refund-workflow.ts`](./examples/refund-workflow.ts)
+
+### Available Examples
+
+- **Basic Workflow** (`basic-workflow.ts` / `basic-workflow.py`) - Learning fundamentals
+- **Refund Workflow** (`refund-workflow.ts` / `refund-workflow.py`) - Memory integration
+- **Approval Workflow** (`approval-workflow.ts`) - Multi-level approvals
+- **Order Processing** (`order-processing.ts`) - E-commerce fulfillment
+- **Content Moderation** (`content-moderation.ts`) - AI/ML decisions
+- **Replay Examples** (`replay-examples.ts`) - Replay modes
+
+### Running Examples
+
+```bash
+# Deploy all workflows
+npx ts-node scripts/deploy.ts
+
+# Execute specific workflow
+npx ts-node scripts/execute.ts refund_v1
+
+# View in Motia Workbench
+cd motia-atlas && npm run dev
+# Open http://localhost:3000
+```
+
+See [examples/README.md](./examples/README.md) for detailed guide.
 
 ## Documentation
 
