@@ -2,9 +2,9 @@
 
 This directory contains comprehensive, multi-step workflow examples that demonstrate advanced patterns and real-world use cases.
 
-## 🎯 Master Application Flow - **ALL IN ONE** ⭐
+## Master Application Flow - Complete System Workflow
 
-**The Ultimate Complete System Workflow** - Combines all subsystems with comprehensive error handling and fallback mechanisms.
+The Ultimate Complete System Workflow - Combines all subsystems with comprehensive error handling and fallback mechanisms.
 
 See [master-application/README.md](./master-application/README.md) for complete documentation.
 
@@ -45,7 +45,7 @@ curl -X POST http://localhost:3000/master/execute \
 
 ## Available Workflows
 
-### 1. Data Pipeline Flow (`data-pipeline-flow`) - **4 STEPS** ✅
+### 1. Data Pipeline Flow (`data-pipeline-flow`) - 4 Steps
 
 Complete ETL workflow with multiple stages:
 
@@ -74,7 +74,7 @@ curl -X POST http://localhost:3000/data-pipeline/source \
 
 ---
 
-### 2. Approval Flow (`approval-flow`) - **7 STEPS** ✅
+### 2. Approval Flow (`approval-flow`) - 7 Steps
 
 Complete multi-level approval workflow with full lifecycle:
 
@@ -120,7 +120,7 @@ curl -X POST http://localhost:3000/approval/request \
 
 ---
 
-### 3. Integration Flow (`integration-flow`) - **5 STEPS** ✅
+### 3. Integration Flow (`integration-flow`) - 5 Steps
 
 Complete API orchestration with validation, transformation, and aggregation:
 
@@ -162,7 +162,7 @@ curl -X POST http://localhost:3000/integration/orchestrate \
 
 ---
 
-### 4. Analytics Flow (`analytics-flow`) - **6 STEPS** ✅
+### 4. Analytics Flow (`analytics-flow`) - 6 Steps
 
 Complete analytics pipeline from data collection to reporting:
 
@@ -193,7 +193,7 @@ Collector → Preprocessor → Pipeline → Visualizer → Reporter
 
 ---
 
-### 5. Error Recovery Flow (`error-recovery-flow`) - **5 STEPS** ✅
+### 5. Error Recovery Flow (`error-recovery-flow`) - 5 Steps
 
 Complete error detection, classification, and recovery system:
 
@@ -232,11 +232,12 @@ Detector → Classifier → Retrier → Resolver
 
 | Workflow | Steps | Complexity | Features |
 |----------|-------|------------|----------|
-| Data Pipeline | 4 | ⭐⭐⭐⭐ | ETL, Validation, Reporting |
-| Approval | 7 | ⭐⭐⭐⭐⭐ | Multi-level, Memory-based, Escalation |
-| Integration | 5 | ⭐⭐⭐⭐ | Orchestration, Transformation, Aggregation |
-| Analytics | 6 | ⭐⭐⭐⭐⭐ | Collection, Preprocessing, Analysis, Visualization |
-| Error Recovery | 5 | ⭐⭐⭐⭐ | Detection, Classification, Retry, Resolution |
+| Data Pipeline | 4 | High | ETL, Validation, Reporting |
+| Approval | 7 | Very High | Multi-level, Memory-based, Escalation |
+| Integration | 5 | High | Orchestration, Transformation, Aggregation |
+| Analytics | 6 | Very High | Collection, Preprocessing, Analysis, Visualization |
+| Error Recovery | 5 | High | Detection, Classification, Retry, Resolution |
+| Master Application | 20+ | Complete System | All subsystems, Error handling, Fallbacks |
 
 **Total: 27 interconnected steps across 5 complex workflows**
 

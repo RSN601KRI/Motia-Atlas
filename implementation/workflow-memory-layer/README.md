@@ -87,16 +87,78 @@ pnpm build
 ## Project Structure
 
 ```
-steps/                           # Your Step definitions
-├── hello/
-│   ├── hello-api.step.ts       # TypeScript API endpoint
-│   ├── process_greeting_step.py # Python event processor
-│   └── log-greeting.step.js    # JavaScript logger
+src/
+├── workflows/                   # Complex workflow definitions
+│   ├── master-application/     # Complete system workflow (20+ steps)
+│   ├── data-pipeline/          # ETL workflow (4 steps)
+│   ├── approval/              # Multi-level approval (7 steps)
+│   ├── integration/           # API orchestration (5 steps)
+│   ├── analytics/              # Analytics pipeline (6 steps)
+│   └── error-recovery/         # Error handling (5 steps)
+├── services/
+│   └── memory/                 # Memory integration services
+└── examples/                   # Example workflows
 motia.config.ts                  # Motia configuration
 requirements.txt                 # Python dependencies
 ```
 
 Steps are auto-discovered from your `steps/` or `src/` directories - no manual registration required.
+
+## Master Application Flow
+
+This project includes a complete, production-ready master application workflow that combines all subsystems with comprehensive error handling and fallback mechanisms.
+
+### Overview
+
+The Master Application Flow is a comprehensive, all-in-one workflow that orchestrates all subsystems with extensive error handling, fallback mechanisms, and interconnected nodes. This represents a complete software application with all necessary components.
+
+**Key Features:**
+- 20+ interconnected steps
+- Complete error handling with 5 fallback strategies
+- Memory integration throughout
+- Security (authentication, authorization, rate limiting)
+- Multi-channel notifications
+- Real-time monitoring and metrics
+- Complete audit trail
+
+### Quick Start
+
+```bash
+# Start the development server
+npm run dev
+
+# Test the master orchestrator
+curl -X POST http://localhost:3000/master/execute \
+  -H "Content-Type: application/json" \
+  -d '{
+    "operation": "create",
+    "subsystem": "order",
+    "data": {
+      "customerId": "user-123",
+      "items": [{"id": "prod-1", "price": 99.99, "quantity": 1}],
+      "paymentMethod": "credit-card"
+    },
+    "userId": "user-123",
+    "fallbackEnabled": true
+  }'
+```
+
+### Available Workflows
+
+1. **Master Application Flow** - Complete system workflow (20+ steps)
+2. **Data Pipeline Flow** - ETL operations (4 steps)
+3. **Approval Flow** - Multi-level approvals (7 steps)
+4. **Integration Flow** - API orchestration (5 steps)
+5. **Analytics Flow** - Analytics pipeline (6 steps)
+6. **Error Recovery Flow** - Error handling (5 steps)
+
+See [src/workflows/README.md](./src/workflows/README.md) for detailed documentation on all workflows.
+
+### Documentation
+
+- [Workflows Documentation](./src/workflows/README.md) - Complete workflow documentation
+- [Master Application Flow](./src/workflows/master-application/README.md) - Master flow details
+- [Complete System Overview](./COMPLETE_SYSTEM_OVERVIEW.md) - System architecture
 
 ## Learn More
 

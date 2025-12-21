@@ -10,6 +10,19 @@ Comprehensive examples demonstrating MDWR workflows for various use cases.
 
 ## Available Examples
 
+### [Master Application Flow](/examples/master-application)
+**Best for:** Complete system workflows with all subsystems
+
+- 20+ interconnected steps
+- Complete error handling with 5 fallback strategies
+- Memory integration throughout
+- Security (authentication, authorization, rate limiting)
+- Multi-channel notifications
+- Real-time monitoring and metrics
+- Complete audit trail
+
+**View on GitHub:** [`implementation/workflow-memory-layer/src/workflows/master-application/`](https://github.com/SpandanM110/Motia-Atlas/tree/main/implementation/workflow-memory-layer/src/workflows/master-application)
+
 ### [Basic Workflow](/examples/basic)
 **Best for:** Learning MDWR fundamentals
 
