@@ -1,0 +1,205 @@
+[
+  {
+    "id": "hello-world-flow",
+    "config": {
+      "src\\hello\\log-greeting.step.js": {
+        "x": 1016,
+        "y": 14
+      },
+      "src\\hello\\hello-api.step.ts": {
+        "x": -93,
+        "y": 9
+      },
+      "src\\hello\\hello-api-with-memory.step.ts": {
+        "x": 291,
+        "y": 223
+      },
+      "src\\hello\\process_greeting_step.py": {
+        "x": 367,
+        "y": -2
+      }
+    }
+  },
+  {
+    "id": "data-pipeline-flow",
+    "config": {
+      "src\\workflows\\data-pipeline\\reporting.step.ts": {
+        "x": 851,
+        "y": 86
+      },
+      "src\\workflows\\data-pipeline\\data-validation.step.ts": {
+        "x": 532,
+        "y": -69
+      },
+      "src\\workflows\\data-pipeline\\data-source.step.ts": {
+        "x": -187,
+        "y": -22
+      },
+      "src\\workflows\\data-pipeline\\data-processing.step.ts": {
+        "x": 282,
+        "y": 122
+      }
+    }
+  },
+  {
+    "id": "approval-flow",
+    "config": {
+      "src\\workflows\\approval\\multi-level-approval.step.ts": {
+        "x": 0,
+        "y": 0
+      },
+      "src\\workflows\\approval\\approval-validator.step.ts": {
+        "x": 342,
+        "y": 124
+      },
+      "src\\workflows\\approval\\approval-router.step.ts": {
+        "x": 582,
+        "y": 212
+      },
+      "src\\workflows\\approval\\approval-processor.step.ts": {
+        "x": 587,
+        "y": -65
+      },
+      "src\\workflows\\approval\\approval-notifier.step.ts": {
+        "x": 1010,
+        "y": -21
+      },
+      "src\\workflows\\approval\\approval-escalator.step.ts": {
+        "x": 755,
+        "y": 78
+      },
+      "src\\workflows\\approval\\approval-completer.step.ts": {
+        "x": 1084,
+        "y": 169
+      }
+    }
+  },
+  {
+    "id": "analytics-flow",
+    "config": {
+      "src\\workflows\\analytics\\data-preprocessor.step.ts": {
+        "x": 325,
+        "y": -74
+      },
+      "src\\workflows\\analytics\\data-collector.step.ts": {
+        "x": 198,
+        "y": 64
+      },
+      "src\\workflows\\analytics\\analytics-visualizer.step.ts": {
+        "x": 546,
+        "y": 51
+      },
+      "src\\workflows\\analytics\\analytics-reporter.step.ts": {
+        "x": 870,
+        "y": 0
+      },
+      "src\\workflows\\analytics\\analytics-pipeline.step.ts": {
+        "x": -111,
+        "y": 5
+      }
+    }
+  },
+  {
+    "id": "error-recovery-flow",
+    "config": {
+      "src\\workflows\\error-recovery\\error-retrier.step.ts": {
+        "x": 196,
+        "y": 0
+      },
+      "src\\workflows\\error-recovery\\error-resolver.step.ts": {
+        "x": 501,
+        "y": 76
+      },
+      "src\\workflows\\error-recovery\\error-handler.step.ts": {
+        "x": -113,
+        "y": -29
+      },
+      "src\\workflows\\error-recovery\\error-detector.step.ts": {
+        "x": 3,
+        "y": 86
+      }
+    }
+  },
+  {
+    "id": "integration-flow",
+    "config": {
+      "src\\workflows\\integration\\api-validator.step.ts": {
+        "x": 384,
+        "y": -6
+      },
+      "src\\workflows\\integration\\api-transformer.step.ts": {
+        "x": -47,
+        "y": 100
+      },
+      "src\\workflows\\integration\\api-orchestrator.step.ts": {
+        "x": -387,
+        "y": -106
+      },
+      "src\\workflows\\integration\\api-notifier.step.ts": {
+        "x": 657,
+        "y": -71
+      },
+      "src\\workflows\\integration\\api-aggregator.step.ts": {
+        "x": 509,
+        "y": 105
+      }
+    }
+  },
+  {
+    "id": "master-application-flow",
+    "config": {
+      "src\\workflows\\master-application\\workflow-monitor.step.ts": {
+        "x": 2074,
+        "y": 256
+      },
+      "src\\workflows\\master-application\\workflow-completer.step.ts": {
+        "x": 2010,
+        "y": -117
+      },
+      "src\\workflows\\master-application\\user-manager.step.ts": {
+        "x": 861,
+        "y": -113
+      },
+      "src\\workflows\\master-application\\subsystem-router.step.ts": {
+        "x": 594,
+        "y": 90
+      },
+      "src\\workflows\\master-application\\security-checker.step.ts": {
+        "x": 544,
+        "y": 596
+      },
+      "src\\workflows\\master-application\\request-validator.step.ts": {
+        "x": 122,
+        "y": 486
+      },
+      "src\\workflows\\master-application\\payment-processor.step.ts": {
+        "x": 992,
+        "y": 150
+      },
+      "src\\workflows\\master-application\\order-processor.step.ts": {
+        "x": 1180,
+        "y": -238
+      },
+      "src\\workflows\\master-application\\notification-manager.step.ts": {
+        "x": 1858,
+        "y": 61
+      },
+      "src\\workflows\\master-application\\master-orchestrator.step.ts": {
+        "x": -277,
+        "y": 147
+      },
+      "src\\workflows\\master-application\\fallback-handler.step.ts": {
+        "x": 1298,
+        "y": 357
+      },
+      "src\\workflows\\master-application\\cache-manager.step.ts": {
+        "x": 2341,
+        "y": 117
+      },
+      "src\\workflows\\master-application\\audit-logger.step.ts": {
+        "x": 1857,
+        "y": 437
+      }
+    }
+  }
+]

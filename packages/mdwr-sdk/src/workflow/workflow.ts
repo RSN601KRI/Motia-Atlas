@@ -28,11 +28,12 @@ export class Workflow {
 
   /**
    * Add a step to the workflow
+   * Returns the step instance for chaining middleware
    */
-  step(name: string, handler: StepHandler, decisionRequired: boolean = false): this {
+  step(name: string, handler: StepHandler, decisionRequired: boolean = false): Step {
     const step = new Step(name, handler, decisionRequired);
     this.steps.push(step);
-    return this;
+    return step;
   }
 
   /**

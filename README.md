@@ -10,6 +10,19 @@ MDWR combines workflow orchestration with operational decision memory to create 
 - Learn from past decisions and outcomes
 - Replay with different policies or memory-informed insights
 
+### Enterprise Features
+
+The SDK includes production-ready features:
+- **Middleware System**: Authentication, validation, logging, retry, and memory middleware
+- **Type Safety**: Full TypeScript support with Zod validation
+- **Error Handling**: Automatic retries with exponential backoff
+- **State Management**: Cross-step state management utilities
+- **Event System**: Event-driven communication between workflows
+- **Memory Integration**: Automatic memory search and storage
+- **Observability**: Built-in logging and monitoring hooks
+
+See [ROBUST_SDK.md](packages/mdwr-sdk/ROBUST_SDK.md) for comprehensive documentation.
+
 ## Architecture
 
 MDWR uses:

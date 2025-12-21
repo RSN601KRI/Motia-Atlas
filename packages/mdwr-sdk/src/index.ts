@@ -9,6 +9,23 @@ export { Step } from "./step/step";
 export { Mem0MemoryClient, MockMemoryClient } from "./memory/mem0";
 export { MotiaAdapter } from "./transport/motia";
 
+// Middleware exports
+export {
+  createMemoryMiddleware,
+  memoryMiddleware,
+  createAuthMiddleware,
+  createValidationMiddleware,
+  createLoggingMiddleware,
+  createRetryMiddleware,
+  composeMiddleware,
+  type MemoryMiddlewareOptions,
+  type AuthMiddlewareOptions,
+  type ValidationMiddlewareOptions,
+  type LoggingMiddlewareOptions,
+  type RetryMiddlewareOptions,
+  type Middleware,
+} from "./middleware";
+
 // Phase 2 features
 export { SemanticReplay } from "./execution/semantic-replay";
 export { OutcomeTracker } from "./execution/outcome-tracker";
@@ -19,6 +36,9 @@ export { AnomalyDetector } from "./execution/anomaly-detector";
 export { AIDecisionAssistant } from "./ai/decision-assistant";
 export { MemoryOptimizer } from "./memory/optimizer";
 export { PolicySimulator } from "./policy/simulator";
+
+// Utilities
+export { createStateManager, createPersistentStateManager, createEventEmitter, EventBus } from "./utils";
 
 // Re-export types
 export type {
@@ -37,6 +57,8 @@ export type {
   CanonicalWorkflowSpec,
   CanonicalStep,
 } from "./types";
+
+export type { StateManager, PersistentStateManager, EventEmitter } from "./utils";
 
 // Default export
 export default {

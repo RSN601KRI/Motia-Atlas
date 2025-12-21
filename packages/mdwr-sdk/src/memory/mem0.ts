@@ -8,40 +8,141 @@ import { MemoryClient, StoredDecision, MemoryInsight, DecisionOutcome } from "..
 export class Mem0MemoryClient implements MemoryClient {
   private mem0: any; // Mem0 client
   private collectionName: string;
+  private apiKey?: string;
 
-  constructor(mem0Client: any, collectionName: string = "mdwr_decisions") {
+  constructor(mem0Client?: any, collectionName: string = "mdwr_decisions") {
     this.mem0 = mem0Client;
     this.collectionName = collectionName;
+    this.apiKey = process.env.MEM0_API_KEY;
   }
 
   /**
-   * Store a decision in memory
+   * Check if Mem0 is configured
+   */
+  isConfigured(): boolean {
+    return !!this.apiKey && !!this.mem0;
+  }
+
+  /**
+   * Search for memories (for middleware compatibility)
+   */
+  async search(params: {
+    query: string;
+    userId: string;
+    limit?: number;
+    metadata?: Record<string, any>;
+  }): Promise<Array<{
+    id?: string;
+    memory?: string;
+    data?: { memory?: string } | null;
+    user_id?: string;
+    categories?: string[];
+    created_at?: Date;
+    score?: number;
+    metadata?: Record<string, any>;
+  }>> {
+    if (!this.mem0) {
+      return [];
+    }
+
+    try {
+      const results = await this.mem0.search({
+        query: params.query,
+        filters: {
+          user_id: params.userId,
+          ...params.metadata,
+        },
+        limit: params.limit || 5,
+      });
+
+      return results.map((result: any) => ({
+        id: result.id,
+        memory: result.memory || result.data?.memory,
+        data: result.data,
+        user_id: result.user_id,
+        categories: result.categories,
+        created_at: result.created_at ? new Date(result.created_at) : undefined,
+        score: result.score,
+        metadata: result.metadata,
+      }));
+    } catch (error) {
+      console.error('Error searching memories:', error);
+      return [];
+    }
+  }
+
+  /**
+   * Store a decision in memory (MemoryClient interface)
    */
   async store(decision: StoredDecision): Promise<void> {
-    const memoryEntry = {
-      workflow_id: decision.workflowId,
-      workflow_version: decision.workflowVersion,
-      step_name: decision.stepName,
-      decision: decision.decision,
-      reason: decision.reason,
-      confidence: decision.confidence,
-      context: JSON.stringify(decision.context),
-      timestamp: decision.timestamp.toISOString(),
-      execution_id: decision.executionId,
-      metadata: decision.metadata ? JSON.stringify(decision.metadata) : null,
+    await this.storeDecision(decision);
+  }
+
+  /**
+   * Store a decision in memory (enhanced interface for middleware)
+   */
+  async storeDecision(decision: StoredDecision): Promise<void> {
+    if (!this.mem0) {
+      return;
+    }
+
+    try {
+      const memoryEntry = {
+        workflow_id: decision.workflowId,
+        workflow_version: decision.workflowVersion,
+        step_name: decision.stepName,
+        decision: decision.decision,
+        reason: decision.reason,
+        confidence: decision.confidence,
+        context: JSON.stringify(decision.context),
+        timestamp: decision.timestamp.toISOString(),
+        execution_id: decision.executionId,
+        metadata: decision.metadata ? JSON.stringify(decision.metadata) : null,
+      };
+
+      // Store in Mem0
+      await this.mem0.add({
+        collection: this.collectionName,
+        memories: [
+          {
+            user_id: decision.executionId,
+            memory: this.formatMemoryText(decision),
+            metadata: memoryEntry,
+          },
+        ],
+      });
+    } catch (error) {
+      console.error('Error storing decision in memory:', error);
+      throw error;
+    }
+  }
+
+  /**
+   * Store memory from middleware (simplified interface)
+   */
+  async store(params: {
+    decision: string;
+    reason: string;
+    confidence?: number;
+    context: Record<string, any>;
+    userId: string;
+    outcome?: string;
+    metadata?: Record<string, any>;
+  }): Promise<void> {
+    const storedDecision: StoredDecision = {
+      workflowId: params.context.workflowId || 'unknown',
+      workflowVersion: params.context.workflowVersion || '1.0',
+      stepName: params.context.stepName || 'unknown',
+      decision: params.decision,
+      reason: params.reason,
+      confidence: params.confidence,
+      context: params.context,
+      timestamp: new Date(),
+      executionId: params.userId,
+      metadata: params.metadata,
     };
 
-    // Store in Mem0
-    await this.mem0.add({
-      collection: this.collectionName,
-      memories: [
-        {
-          user_id: decision.executionId,
-          memory: this.formatMemoryText(decision),
-          metadata: memoryEntry,
-        },
-      ],
-    });
+    await this.storeDecision(storedDecision);
   }
 
   /**

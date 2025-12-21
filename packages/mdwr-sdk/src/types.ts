@@ -12,8 +12,30 @@ export interface StepDecision {
 export interface StepContext {
   input: any;
   state: Record<string, any>;
-  memory: MemoryClient;
+  memory?: {
+    relevant?: Array<{
+      id?: string;
+      memory?: string;
+      data?: { memory?: string } | null;
+      user_id?: string;
+      categories?: string[];
+      created_at?: Date;
+      score?: number;
+      metadata?: Record<string, any>;
+    }>;
+    userId?: string;
+    error?: string;
+  } & MemoryClient;
   execution: ExecutionMetadata;
+  workflowId?: string;
+  stepName?: string;
+  metadata?: Record<string, any>;
+  logger?: {
+    debug?: (message: string, data?: any) => void;
+    info?: (message: string, data?: any) => void;
+    warn?: (message: string, data?: any) => void;
+    error?: (message: string, data?: any) => void;
+  };
   emit: (event: WorkflowEvent) => Promise<void>;
 }
 
