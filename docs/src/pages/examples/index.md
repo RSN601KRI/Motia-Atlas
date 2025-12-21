@@ -63,7 +63,7 @@ Comprehensive examples demonstrating MDWR workflows for various use cases.
 
 **View on GitHub:** [`examples/order-processing.ts`](https://github.com/SpandanM110/Motia-Atlas/tree/main/examples/order-processing.ts)
 
-### Content Moderation
+### [Content Moderation](/examples/content-moderation)
 **Best for:** AI/ML decision workflows
 
 - Content analysis
@@ -73,7 +73,7 @@ Comprehensive examples demonstrating MDWR workflows for various use cases.
 
 **View on GitHub:** [`examples/content-moderation.ts`](https://github.com/SpandanM110/Motia-Atlas/tree/main/examples/content-moderation.ts)
 
-### Replay Examples
+### [Replay Examples](/examples/replay)
 **Best for:** Understanding workflow replay
 
 - Exact replay

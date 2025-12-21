@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/DocsLayout.astro
 title: Master Application Flow Guide
 description: Complete guide to building and using the master application workflow
 ---

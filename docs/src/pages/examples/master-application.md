@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/DocsLayout.astro
 title: Master Application Flow
 description: Complete system workflow with all subsystems, error handling, and fallback mechanisms
 ---

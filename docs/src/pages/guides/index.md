@@ -10,6 +10,15 @@ Comprehensive guides to help you build powerful memory-driven workflows with MDW
 
 ## Available Guides
 
+### [Master Application Flow](/guides/master-application-flow)
+Complete guide to building and using the master application workflow. Learn:
+- Complete system architecture with 20+ interconnected steps
+- Error handling with 5 fallback strategies
+- Memory integration throughout
+- Security and compliance features
+- Performance optimization
+- Observability and monitoring
+
 ### [Creating Workflows](/guides/creating-workflows)
 Learn how to create workflows, define steps, and use decision structures. Covers:
 - Basic workflow patterns

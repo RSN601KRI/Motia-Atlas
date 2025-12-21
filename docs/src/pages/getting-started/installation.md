@@ -84,5 +84,6 @@ npx ts-node scripts/execute.ts example
 ## Next Steps
 
 - [Quick Start](/getting-started/quick-start) - Build your first workflow
-- [Configuration](/guides/configuration) - Configure MDWR
+- [Creating Workflows](/guides/creating-workflows) - Learn how to create workflows
+- [Memory Integration](/guides/memory-integration) - Configure memory providers
 
